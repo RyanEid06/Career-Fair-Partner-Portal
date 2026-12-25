@@ -1,10 +1,12 @@
 # Scalability | hypotheses, not measured capacity
 
+Start with [AZURE_PLAN.md](AZURE_PLAN.md) for the canonical service/tier choices. This file describes future load tests; no listed session count has been verified on Azure. Use General Purpose PostgreSQL for a live fair even with a small audience; burstable credit-based sizing is a demonstration tradeoff.
+
 Model one map read every 20 seconds per active browser and 1% of sessions submitting a booking per minute. This gives 2.5/25/250 map reads per second and 0.008/0.083/0.83 bookings per second under scenarios below. Sudden opening bursts, image requests and retries can be much higher.
 
 | Active sessions | Starting architecture to test | Watch |
 | --- | --- | --- |
-| 50 | One app instance and small burstable DB | CPU credits, first reads, email delivery |
+| 50 (noncritical demonstration) | One app instance and small burstable DB; no instance redundancy | CPU credits, first reads, email delivery |
 | 500 | Two app instances, pooled connections, General Purpose DB | Pool wait, image egress, query plans, hot booths |
 | 5,000 | Four or more warm instances, load-balancing, HA DB candidate, optional WAF | Lock wait, mail quotas, database I/O, event-start spikes |
 

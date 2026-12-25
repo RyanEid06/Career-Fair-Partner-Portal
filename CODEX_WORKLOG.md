@@ -1,5 +1,9 @@
 # Codex worklog
 
+## Azure proposal update
+
+- Both branches share the deployment decision and presentation guide at `docs/azure/AZURE_PLAN.md`. The guide and six runbooks cover service choices, regional approval, production adapters, cost, deployment, monitoring and recovery. An independent documentation agent drafted the update and Codex checked it against the source and official Microsoft guidance. Azure work was documentation only.
+
 ## Internship handoff review
 
 - Review the original PDF and starter against its requirements. Fix verified gaps, preserve the existing plan and records, and prepare a localhost manual test.

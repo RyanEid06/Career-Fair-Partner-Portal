@@ -20,7 +20,7 @@ Open **http://127.0.0.1:5173**. Select the administrator sign-in and use usernam
 - [User guide](docs/USER_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md)
 - [API](docs/API.md) · [Authentication](docs/AUTHENTICATION.md) · [Role permissions](docs/PERMISSIONS.md) · [Security](docs/SECURITY.md)
 - [Verification](docs/TESTING.md) · [Requirements traceability](REQUIREMENTS_TRACEABILITY.md) · [AI worklog](AI_WORKLOG.md) · [External inputs](PLACEHOLDERS.md)
-- [Azure deployment proposal only](docs/azure/AZURE_PLAN.md), including cost, scale, security, monitoring and disaster recovery.
+- [Azure deployment and presentation guide](docs/azure/AZURE_PLAN.md) explains the recommended services, why they fit, how to stage and release the app, and what to rehearse before launch. It includes a three-minute talk track and links to costs, security, monitoring and recovery runbooks.
 
 Technology includes React, TypeScript, Vite, Django REST Framework, PostgreSQL, Authlib and an editable SVG floor plan. The 3D view projects the saved booth and building geometry in the browser. Both map views use the same availability and selection. PostgreSQL transactions and a unique constraint protect reservations.
 

@@ -1,5 +1,10 @@
 # AI worklog
 
+## Shared Azure proposal update
+
+- A focused documentation agent reviewed the application source and current Microsoft guidance. Codex checked the proposal and its service choices against the running pilot and the university brief. Both branches use the same [Azure deployment and presentation guide](docs/azure/AZURE_PLAN.md).
+- The guide recommends a starting architecture, explains service and tier tradeoffs, and lists the production adapters, release checks and rollback steps. The cost examples retain the region and date of their retail inputs. Live Azure services and institutional identity remain future verification gates.
+
 ## Review and public handoff
 
 - Codex extracted the one-page coursework brief from the provided PDF and verified the original `main` bundle at `1c46f3e`. The brief calls for a readable interactive map and allows the angled view. The new map projects live booth data and requires no graphics dependency. The top-down map remains the editor and default partner view.

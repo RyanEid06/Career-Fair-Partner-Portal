@@ -1,5 +1,7 @@
 # Disaster recovery, release rollback and drills
 
+Start with [AZURE_PLAN.md](AZURE_PLAN.md) for canonical decisions and release evidence gates. No Azure failover, rollback or restore has been executed; retain this distinction in the presentation.
+
 The proposed initial recovery point objective (RPO) is ≤15 minutes and recovery time objective (RTO) is ≤4 hours for a recoverable logical database incident in-region. A regional goal of RPO ≤24 hours and RTO ≤1 business day is contingent on approved geo backup, region, storage protection, and an exercise. These are objectives, not tested or contractual recovery times.
 
 1. Enable PostgreSQL automatic backups, initially 14-day retention subject to policy, and appropriate geo-backup if approved/available. Document failover/restore prerequisites and test point-in-time restore to a **new** separately named server. HA cannot undo logical corruption. Protect media with approved Blob versioning, soft delete and retention; keep a DB-to-blob inventory and reconcile recovery points. Protect source, immutable releases and infrastructure configuration outside the app.
