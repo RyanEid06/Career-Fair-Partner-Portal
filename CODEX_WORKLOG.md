@@ -7,7 +7,8 @@
 - Alternate preview uses `http://localhost:5174`, a Django listener at `127.0.0.1:8001` and the separate `career_design` PostgreSQL database. Its `.env` contains its own demo administrator password. The different hostname separates browser cookies from the original preview.
 - Windows ESLint, TypeScript/Vite build and 13 Vitest tests passed. Chromium 159 decoded the official logo and rendered sign-in at desktop and phone widths. All 13 browser checkpoints passed against PostgreSQL 17.12 database `career_e2e_2ffc0a8962a2`. Screenshots and summary are in this worktree's `.local/`.
 - Graphify's worktree-local, code-only extraction found 603 nodes across 68 scanned source files. Framework configuration with no extracted symbols remains outside graph coverage.
-- Push the shared documentation on `main` and the alternate UI on `usek-ui-deployment-plan`. Keep both localhost listeners active for comparison. Live Azure, institutional Entra and campus measurements remain future acceptance steps.
+- Public `main` received the documentation-only commit `1ec6c17`. The alternate branch received UI commit `bb7d5c5`. The Azure directory matches across both branches. Both frontend and PostgreSQL/Chromium jobs passed on the [design branch](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/runs/51834200925). The documentation-only update to `main` has its [own Actions run](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/runs/51834201274).
+- Both previews returned PostgreSQL health successfully. Keep them active for comparison. The next action is manual sign-in and design review. Live Azure, institutional Entra and campus measurements remain future acceptance steps.
 
 ## Azure proposal update
 
