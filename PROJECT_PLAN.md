@@ -27,3 +27,4 @@ Pilot handoff gates: the real, local browser and PostgreSQL path passed. The clo
 - [x] Run the refreshed PostgreSQL suite and Chromium journey. All 22 backend tests and 13 desktop/mobile browser checkpoints passed in the workspace.
 - [x] Start the separate localhost manual pilot with the seeded fair and 26 available booths.
 - [x] Finish the GitHub Actions rerun after correcting the browser test's event timing. The frontend and PostgreSQL/browser jobs passed. [Successful CI run](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/runs/51832183881)
+- [x] Promote the approved USEK interface to the main pilot. Verify the Windows runtime, local administrator sign-in, responsive logo and navigation, 13 frontend tests and 22 PostgreSQL tests. Release a separate worktree for campus model experimentation.

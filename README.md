@@ -1,6 +1,8 @@
 # USEK Career Fair Partner Portal
 
-A local pilot for the Career Office. Invite companies, let them explore the campus in 2D or 3D and request booths, then review requests and record decisions. See the [campus reference](docs/CAMPUS_REFERENCE.md) for the schematic layout and how to add it to an existing installation.
+A local pilot for the Career Office with the official USEK logo and institutional blue styling. Invite companies, let them explore the campus in 2D or 3D and request booths, then review requests and record decisions. See the [campus reference](docs/CAMPUS_REFERENCE.md) for the schematic layout and how to add it to an existing installation.
+
+In the prepared Windows workspace, open [the running pilot](http://127.0.0.1:5173/), choose **Career Office** and sign in as `demo-admin`. Its generated password is `DEMO_ADMIN_PASSWORD` in the private `.env` at the project root. The [manual walkthrough](docs/USER_GUIDE.md) covers partner invitations and booking decisions.
 
 ## Start on Windows
 

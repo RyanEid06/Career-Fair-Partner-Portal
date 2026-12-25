@@ -29,3 +29,5 @@ The evidence folder contains the PostgreSQL and frontend console logs, the real 
 | Reproducible pilot and AI documentation | Separate browser database and updated [manual walkthrough](docs/USER_GUIDE.md). Public Actions workflow, local-only credentials and test artifacts. | The Windows workspace ran Django, Vite and PostgreSQL 17.12. Chromium completed 13 checkpoints and captured nine screenshots. [Verification workflow](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/workflows/verify.yml) and [AI worklog](AI_WORKLOG.md). |
 
 Both GitHub Actions jobs passed on the reviewed application code. [Run for `3fa9d32`](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/runs/51832183881)
+
+The approved USEK interface is on `main`. The promoted local pilot passed an additional Chromium check for the official logo, desktop and phone sign-in, the designated local administrator and all five staff areas. The public repository carries the deployment proposal. Live institutional sign-in requires an approved Entra registration.
