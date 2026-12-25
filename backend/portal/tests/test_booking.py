@@ -96,10 +96,14 @@ class ReservationRaceTest(TransactionTestCase):
                 self.assertTrue(checked_publication.wait(timeout=8))
                 # Fair PATCH needs this row lock, so it must wait for the request's commit.
                 with self.assertRaises(OperationalError), transaction.atomic():
-                    Fair.objects.select_for_update(nowait=True).get(pk=self.booth.fair_id)
+                    Fair.objects.select_for_update(nowait=True).get(
+                        pk=self.booth.fair_id
+                    )
             finally:
                 finish_request.set()
-            self.assertTrue(Booking.objects.filter(pk=pending.result(timeout=15)).exists())
+            self.assertTrue(
+                Booking.objects.filter(pk=pending.result(timeout=15)).exists()
+            )
 
     def test_simultaneous_approvals_confirm_only_one(self):
         a = Booking.objects.create(booth=self.booth, company=self.first)

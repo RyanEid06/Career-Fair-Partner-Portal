@@ -24,5 +24,6 @@ Pilot handoff gates: the real, local browser and PostgreSQL path passed. The clo
 - [x] Add a second map view with shared booth selection, keyboard controls and text availability. Keep the editor top-down and indicate when a booking locks booth placement.
 - [x] Fix request consistency during fair unpublication and reject verification for an inactive account.
 - [x] Run ESLint, 13 frontend tests, TypeScript and the production build in the Windows workspace.
-- [ ] Run the refreshed PostgreSQL suite and Chromium journey. GitHub Actions includes both and keeps browser screenshots and mailbox files off the public repository.
-- [ ] Start and verify the separate localhost pilot for manual testing.
+- [x] Run the refreshed PostgreSQL suite and Chromium journey. All 22 backend tests and 13 desktop/mobile browser checkpoints passed in the workspace.
+- [x] Start the separate localhost manual pilot with the seeded fair and 26 available booths.
+- [ ] Finish the GitHub Actions rerun after correcting the browser test's event timing. [CI runs](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/workflows/verify.yml)

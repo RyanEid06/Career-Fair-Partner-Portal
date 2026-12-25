@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import sys
+import traceback
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
@@ -217,17 +218,13 @@ def editor_flow(admin, partner, fair_id, tag):
     expect(target).to_have_attribute("aria-pressed", "true")
     current_name = admin.get_by_label("Booth name")
     current_name.fill("Unsaved demonstration text")
-    warnings = []
-
-    def stay(dialog):
-        warnings.append(dialog.message)
-        dialog.dismiss()
-
-    admin.once("dialog", stay)
-    navigate(admin, "Overview")
+    admin.once("dialog", lambda dialog: dialog.dismiss())
+    with admin.expect_event("dialog") as warning:
+        navigate(admin, "Overview")
+    assert "unsaved" in warning.value.message.lower()
+    expect(admin).to_have_url(re.compile(r"#map-editor$"))
     expect(admin.get_by_role("heading", name="Map editor", exact=True)).to_be_visible()
     expect(current_name).to_have_value("Unsaved demonstration text")
-    assert warnings and "unsaved" in warnings[0].lower()
     current_name.fill("Illustrative display booth")
     target.scroll_into_view_if_needed()
     # Move horizontally toward the free edge; then resize toward the right.
@@ -502,7 +499,9 @@ def run():
             expect(booth(mobile, code)).to_have_attribute("aria-pressed", "true")
             mobile.get_by_role("button", name="3D view").tap()
             expect(booth(mobile, code)).to_have_attribute("aria-pressed", "true")
-            assert mobile.evaluate("document.documentElement.scrollWidth === innerWidth")
+            assert mobile.evaluate(
+                "document.documentElement.scrollWidth === innerWidth"
+            )
             shot(mobile, "08-partner-3d-mobile.png")
             b = request_booth(mobile, code, "Mobile touch proof", "touch")
             assert a["booth"] == b["booth"] and a["id"] != b["id"]
@@ -653,7 +652,9 @@ if __name__ == "__main__":
     try:
         run()
     except Exception as exc:  # noqa: BLE001 - redact potentially sensitive Playwright diagnostics at the CLI boundary
-        text = str(exc).replace(PASSWORD, "[redacted]") if PASSWORD else str(exc)
+        text = "".join(traceback.format_exception(exc))
+        if PASSWORD:
+            text = text.replace(PASSWORD, "[redacted]")
         print(
             f"FAILED [{STEP}] {TOKEN_MARKER.sub(r'\1[redacted]', text)}",
             file=sys.stderr,

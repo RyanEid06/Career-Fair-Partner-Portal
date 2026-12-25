@@ -14,7 +14,7 @@ flowchart LR
 
 - `frontend/src`: pages, map controls, editor, session-aware API client and presentation. Public map state contains no other company's identity.
 - `backend/config`: settings and URL routing. `portal/models.py` and migrations document the database. `auth_views.py`, `identity.py`, `permissions.py` handle identity. `map_views.py`, `bookings.py`, `booking_views.py` and `admin_views.py` separate domain management and transport. `audit.py` writes business events. `headers.py` sanitizes operational logging.
-- A campus plan is a dimensioned scene with background zones and editable booth rectangles. Coordinates are illustrative units, not surveyed campus coordinates. Replacing background zones or adding a fair does not require changes to booking IDs.
+- A campus plan stores background zones and editable booth rectangles in illustrative units. The optional 3D view projects the same coordinates and adds building and booth height for orientation. The top-down editor, 3D view and accessible booth picker share the same booking status. Confirm physical dimensions and clearances on site.
 - A fair can be unpublished rather than destroyed. Booths with booking history cannot be deleted; confirmed booths preserve their code and geometry. The supported pilot has no cancellation/reopening or anonymous public browsing.
 - The conflict path uses business audit events outside the failed transaction so a rolled-back reservation cannot erase its conflict record.
 

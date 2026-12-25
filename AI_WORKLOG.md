@@ -4,7 +4,8 @@
 
 - Codex extracted the one-page coursework brief from the provided PDF and verified the original `main` bundle at `1c46f3e`. The brief calls for a readable interactive map and allows the angled view. The new map projects live booth data and requires no graphics dependency. The top-down map remains the editor and default partner view.
 - A focused backend agent reviewed authentication, company isolation, invitations, photos and booking transactions. It added Fair-before-Booth locking for partner requests and an inactive-user verification guard. Codex reviewed the patches and added booking and editor coverage to the browser workflow.
-- Fresh Windows workspace checks passed with Node 24.22.3. ESLint, all 13 Vitest tests, TypeScript compilation and the Vite production build succeeded. A Python 3.12 syntax pass parsed 33 files. PostgreSQL and browser checks are tracked in the project plan and CI workflow.
+- Fresh Windows workspace checks passed with Node 24.22.3. ESLint, all 13 Vitest tests, TypeScript compilation, the Vite production build and the npm dependency advisory check succeeded. Python syntax and Ruff checks passed. All 22 Django tests passed against PostgreSQL 17.12. Playwright completed all 13 browser checkpoints and captured nine screenshots on desktop Chromium and Pixel 7 emulation.
+- The first GitHub browser run uncovered a race in the test's navigation assertion. Codex reproduced it, changed the test to wait for the actual dialog, and reran the full journey with a fresh database. The manual preview uses a separate clean pilot database. Browser evidence and generated credentials stay in the workspace.
 - The public GitHub repository starts at the reviewed source snapshot. The local bundle, requirements PDF, baseline evidence, temporary dependencies, mailbox and credentials stay in the workspace. Azure remains a documentation deliverable.
 
 ## Starter and campus revisions
