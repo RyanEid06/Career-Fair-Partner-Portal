@@ -1,0 +1,29 @@
+# Requirements traceability
+
+Source: the one-page USEK AIT Career Office **Career Fair Partner Portal** brief and the two starter implementation prompts. The table records the starter evidence. The review checks below use fresh Windows workspace and GitHub Actions results. Institutional acceptance is a separate check.
+
+| Brief / expansion requirement | Implementation | Status, check and evidence |
+| --- | --- | --- |
+| Local-only functional pilot; setup, reproducible fictional data | `docker-compose.yml`, `scripts/`, `backend/portal/management/commands/seed_demo.py`, [setup](docs/LOCAL_SETUP.md) | Verified native cloud run against PostgreSQL, migration drift check and repeated idempotent seed. Compose configuration was validated; no cloud Docker engine or Windows execution. |
+| Partners are invited and verify approved email; staff can grant/revoke access and manage companies | `identity.py`, `auth_views.py`, `admin_views.py`, React Partners & access | Verified in isolated browsers (two invitations and actual local mailbox links, then live revocation); back-end checks expired/reused links, uninvited email and regrant. |
+| Career Office admin signs in via Microsoft Entra ID | `auth_views.py`, `permissions.py`, [Entra setup](docs/AUTHENTICATION.md) | Genuine tenant-specific integration implemented; Authlib authorization redirect and ID allowlist checked in offline tests. Live Microsoft exchange and USEK authorization are **unverified** until an authorized registration is available. Demo sign-in verified. |
+| Partner sees full interactive map and text availability on desktop and mobile | React `FloorMap` / `Partner`, `map_views.py`, map geometry in PostgreSQL | Verified desktop keyboard and mobile touch, text legend and booked rendering in Chromium. Screenshots 01–02. Campus reference now used; exact dimensions and venue clearance remain unverified. |
+| Manage fairs, booths, map geometry and photographs; preview | React `FairsAdmin`, `BoothEditor`, `map_views.py` | Geometry, overlap rejection and image normalization verified by back-end checks; browser checks added/moved/resized/previewed/removed a booth and uploaded/replaced/removed a photo. Editor screenshot 05. Real campus photos are not provided. |
+| Booking request, tracking, approval/decline and direct reservation | `bookings.py`, `booking_views.py`, React Requests and Bookings | Browser verifies request → approval → both outcomes and map update. Backend verifies explicit decline and direct reservation. Screenshot 03. |
+| No company-private information on another company's API or public map | `permissions.py`, `booking_views.py`, `map_views.py` | Cross-company detail and admin audit denied; map payload excludes other identity/notes. Browser and backend evidence. |
+| Persisted PostgreSQL data and database-level double booking prevention | `models.py`, `0001_initial.py`, `bookings.py` | Three checks against PostgreSQL: bypass service via ordinary ORM constraint check, simultaneous approvals and simultaneous direct reservations. Exactly one confirmed row each; UI conflict returned 409. |
+| Meaningful admin counts and logged sign-ins/access/decisions/errors | `admin_views.py`, `audit.py`, `headers.py` | Counts are derived from the real fair and booking records. Browser sees decision, automated decline, conflict events; backend tests verify audit writes. Screenshot 04. No password/code in business audit. |
+| Security and validation | `settings.py`, role permissions, photo normalizer, auth and booking services | CSRF, expiry, access boundaries, throttling and upload checks executed. [Security controls and residual advisory](docs/SECURITY.md); not a production security certification. |
+| Document design, API, permissions, tests, AI usage and handoff | [Architecture](docs/ARCHITECTURE.md), [API](docs/API.md), [tests](docs/TESTING.md), [worklog](AI_WORKLOG.md) | Documentation and actual outputs included. No human review claim. |
+| Azure deployment architecture, identity, media, logs, scale, recovery, costs | [Azure proposal](docs/azure/AZURE_PLAN.md) and six companion documents | Documented and source-checked, no resources or deployment; modeled costs are illustrative, not measured capacity. |
+
+The evidence folder contains the PostgreSQL and frontend console logs, the real multi-browser trace summary and screenshots, local Compose configuration outcome, and dependency audit results. Use the per-test names and observed output, not this table alone, when making a verification claim.
+
+## Review coverage
+
+| Requirement | Change | Review evidence |
+| --- | --- | --- |
+| Desktop and mobile map, status in words | Optional 3D projection with the same selectable records, labels and status. The 2D fit view allows a vertical swipe to scroll the page. | 13 local frontend tests passed, including projection toggling, keyboard selection and preserving selected status. The Chromium scenario covers 3D keyboard and touch requests. |
+| Admin edits and booking integrity | The editor shows confirmed placement restrictions before a save. Booth code validation also works with modern Chromium input patterns. Partner requests hold the fair publication lock until committed. | Browser and PostgreSQL regression checks added. Historical tests cover the unique confirmation constraint, concurrent approvals and direct bookings. |
+| Invitation and verified access | Previously issued links cannot sign in an inactive linked user. | Regression added to the PostgreSQL test suite. Live Microsoft login still requires an authorized tenant. |
+| Reproducible pilot and AI documentation | Separate browser database and updated [manual walkthrough](docs/USER_GUIDE.md). Public Actions workflow, local-only credentials and test artifacts. | [Verification workflow](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/workflows/verify.yml) and [AI worklog](AI_WORKLOG.md). |

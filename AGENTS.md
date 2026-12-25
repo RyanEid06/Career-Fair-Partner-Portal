@@ -1,0 +1,2 @@
+# Career Fair Partner Portal
+Work only in this project in the cloud. Never connect to the user's laptop. No public deployment, payment, push, history rewrite or deletion of databases/volumes. Keep credentials and test mail out of Git and evidence. Update PROJECT_PLAN, AI_WORKLOG and REQUIREMENTS_TRACEABILITY with what actually ran. PostgreSQL is required even for integration tests. Use dedicated test databases and localhost listeners.

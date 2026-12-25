@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY backend/requirements.txt ./
+RUN python -m pip install --no-input -r requirements.txt
+COPY backend/ ./
+RUN groupadd --system --gid 10001 portal \
+    && useradd --system --uid 10001 --gid portal --no-create-home portal \
+    && install -d -o portal -g portal /state /state/mail /state/media /state/tmp
+USER portal
+EXPOSE 8000

@@ -1,0 +1,61 @@
+name: career-fair-partner-portal
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: career
+      POSTGRES_USER: career
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Run python scripts/init-env.py before using Compose}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U career -d career"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    env_file: .env
+    environment:
+      PGHOST: db
+      PGPORT: '5432'
+      PGUSER: career
+      PGDATABASE: career
+      MAIL_DIR: /state/mail
+      MEDIA_ROOT: /state/media
+      UPLOAD_TMP_DIR: /state/tmp
+      EMAIL_HOST: ''
+      PORTAL_ENV: local
+      PORTAL_MODE: demo
+      PORTAL_ORIGIN: http://127.0.0.1:5173
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        mkdir -p /state/mail /state/media /state/tmp
+        python manage.py migrate --noinput
+        python manage.py seed_demo
+        exec python manage.py runserver 0.0.0.0:8000 --noreload
+    volumes:
+      - pilot-files:/state
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      VITE_API_PROXY: http://backend:8000
+    ports:
+      - '127.0.0.1:5173:5173'
+    depends_on:
+      - backend
+
+volumes:
+  database:
+  pilot-files:

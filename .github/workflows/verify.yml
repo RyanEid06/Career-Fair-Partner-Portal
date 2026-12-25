@@ -1,0 +1,101 @@
+name: Local pilot verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: career
+          POSTGRES_USER: career
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U career -d career"
+          --health-interval 4s --health-timeout 4s --health-retries 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      PORTAL_ENV: local
+      PORTAL_MODE: demo
+      PGHOST: 127.0.0.1
+      PGPORT: 55432
+      PGDATABASE: career
+      PGUSER: career
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check and test against isolated PostgreSQL
+        run: |
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          mkdir -p ../.local/tmp
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          python manage.py migrate --noinput
+          python manage.py migrate --check
+          python manage.py test --keepdb
+          ruff check .
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Verify real browser workflows
+        working-directory: .
+        run: |
+          set -euo pipefail
+          npm ci --prefix frontend
+          python -m pip install -r scripts/browser-requirements.txt
+          python -m playwright install --with-deps chromium
+          export PGDATABASE="career_e2e_$(python -c 'from uuid import uuid4; print(uuid4().hex[:12])')"
+          python - <<'PY'
+          import os
+          import psycopg
+          from psycopg import sql
+          with psycopg.connect(dbname="career", autocommit=True) as connection:
+              connection.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(os.environ["PGDATABASE"])))
+              print(f"PostgreSQL {connection.info.server_version}")
+          PY
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export DEMO_ADMIN_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          printf '::add-mask::%s\n' "$DJANGO_SECRET_KEY" "$DEMO_ADMIN_PASSWORD"
+          mkdir -p .local/{tmp,mail,media}
+          python backend/manage.py migrate --noinput
+          python backend/manage.py seed_demo
+          python backend/manage.py runserver 127.0.0.1:8000 --noreload >.local/browser-backend.log 2>&1 &
+          backend_pid=$!
+          (cd frontend && exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --strictPort) >.local/browser-vite.log 2>&1 &
+          vite_pid=$!
+          trap 'kill "$backend_pid" "$vite_pid" 2>/dev/null || true' EXIT
+          for target in http://127.0.0.1:8000/api/health/ http://127.0.0.1:5173/; do
+            curl -fsS --retry 15 --retry-connrefused --retry-delay 1 "$target" >/dev/null
+          done
+          python scripts/browser_e2e.py
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
