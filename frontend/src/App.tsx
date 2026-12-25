@@ -48,20 +48,19 @@ function Workspace({ session, signOut, logoutError, signingOut }: { session: Ses
   return <>
     <a className="skip" href="#main-content" onClick={(event) => { event.preventDefault(); page.current?.focus(); }}>Skip to content</a>
     <div className="workspace">
-      <aside className="sidebar">
-        <Brand />
-        <nav aria-label={admin ? 'Administrator navigation' : 'Partner navigation'}>
-          <span className="nav-overline">{admin ? 'CAREER OFFICE' : 'PARTNER WORKSPACE'}</span>
-          {nav.map((item) => <a aria-current={current.id === item.id ? 'page' : undefined} href={`#${item.id}`} key={item.id}><Icon name={item.icon}/><span>{item.title}</span></a>)}
-        </nav>
-      </aside>
-      <div className="workspace-body">
-        <header className="workspace-top">
-          <div className="top-route"><span className="muted">Partner Portal</span><span aria-hidden="true">/</span><strong>{current.title}</strong></div>
+      <header className="portal-header">
+        <div className="portal-masthead">
+          <Brand />
           <div className="identity"><span className="avatar" aria-hidden="true">{(session.user.name || session.user.email).slice(0, 1).toUpperCase()}</span><div className="identity-name"><strong>{session.user.name || session.user.email}</strong><small>{admin ? 'Career Office administrator' : 'Company partner'}</small></div>
             <button type="button" className="btn secondary small" onClick={() => { if (confirmLeavingDraft()) signOut(); }} disabled={signingOut} aria-label="Sign out"><Icon name="exit" size={16}/><span>{signingOut ? 'Signing out…' : 'Sign out'}</span></button></div>
-        </header>
-        <main className="workspace-main" id="main-content" ref={page} tabIndex={-1}>
+        </div>
+        <nav className="portal-nav" aria-label={admin ? 'Administrator navigation' : 'Partner navigation'}>
+          <div className="portal-nav-links">
+            {nav.map((item) => <a aria-current={current.id === item.id ? 'page' : undefined} href={`#${item.id}`} key={item.id}><Icon name={item.icon}/><span>{item.title}</span></a>)}
+          </div>
+        </nav>
+      </header>
+      <main className="workspace-main" id="main-content" ref={page} tabIndex={-1}>
           {logoutError && <Notice kind="error">{logoutError}</Notice>}
           <LoadState {...fairs}>
             {admin && ['overview','map-editor','bookings'].includes(current.id) && (fairs.data?.length ?? 0) > 1 && <div className="fair-filter"><FairPicker fairs={fairs.data ?? []} fairId={fair?.id ?? null} choose={(id) => { if (confirmLeavingDraft()) setFairId(id); }}/></div>}
@@ -73,8 +72,7 @@ function Workspace({ session, signOut, logoutError, signingOut }: { session: Ses
             {admin && current.id === 'partners' && <PartnersAdmin mode={session.mode}/>}
             {admin && current.id === 'audit' && <AuditPage/>}
           </LoadState>
-        </main>
-      </div>
+      </main>
     </div>
   </>;
 }

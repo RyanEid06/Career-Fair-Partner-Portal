@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import usekLogo from '../assets/usek-logo-blue.svg';
 import { statusLabel } from '../types';
 
 const paths = {
@@ -24,7 +25,10 @@ export function Icon({ name, size = 19 }: { name: IconName; size?: number }) {
   return <svg className="icon" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>;
 }
 export function Brand() {
-  return <div className="brand"><span className="brand-mark"><Icon name="fair" size={22}/></span><div><strong>USEK Career Office</strong><span>Partner Portal</span></div></div>;
+  return <div className="brand">
+    <img className="brand-logo" src={usekLogo} alt="USEK" />
+    <div><strong>Career Office</strong><span>Career Fair Partner Portal</span></div>
+  </div>;
 }
 export function StatusBadge({ status }: { status: keyof typeof statusLabel }) {
   return <span className={`status-badge ${status}`}><span className={`status-dot ${status}`}/>{statusLabel[status]}</span>;

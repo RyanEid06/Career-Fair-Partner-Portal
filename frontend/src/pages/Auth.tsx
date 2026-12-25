@@ -4,26 +4,18 @@ import { Brand, Icon, Notice } from '../components/Common';
 import type { Session } from '../types';
 
 export function AuthFrame({ children }: { children: ReactNode }) {
-  return <main className="auth-shell">
-    <aside className="auth-visual">
-      <Brand />
-      <div className="auth-hero"><div className="eyebrow">EXHIBITOR SERVICES</div><h1>Make room for<br/>what’s next.</h1>
-        <p>Meet the next generation of talent at the USEK Career Fair.</p>
-      </div>
-      <div className="auth-decoration" aria-hidden="true"><svg width="620" height="390" viewBox="0 0 620 390" fill="none">
-        <defs><pattern id="authgrid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" stroke="#78989a" opacity=".15"/></pattern></defs>
-        <path fill="url(#authgrid)" d="M0 0h620v390H0z"/><g transform="translate(102 83) rotate(-14 210 180)" stroke="#7da8a0" strokeWidth="2">
-          <rect x="7" y="8" width="420" height="288" rx="22" strokeDasharray="7 9"/>
-          <path d="M135 11v44m65 0V11m81 286v-49m55 49v-49M28 142h384m-358 51h317"/>
-          <g fill="#31565a"><rect x="33" y="57" width="71" height="55" rx="6"/><rect x="126" y="57" width="71" height="55" rx="6"/><rect x="220" y="57" width="71" height="55" rx="6"/><rect x="314" y="57" width="71" height="55" rx="6"/>
-          <rect x="33" y="223" width="71" height="50" rx="6"/><rect x="126" y="223" width="71" height="50" rx="6"/><rect x="220" y="223" width="71" height="50" rx="6"/><rect x="314" y="223" width="71" height="50" rx="6"/></g>
-          <rect x="220" y="57" width="71" height="55" rx="6" fill="#9ebc8f" stroke="#b8caa7"/>
-          <circle cx="255" cy="84" r="11" stroke="#1f4743"/><path d="m250 84 4 4 6-8" stroke="#1f4743"/>
-        </g></svg></div>
-      <div className="auth-foot"><span className="map-live"/> CAREER FAIR PARTNER PORTAL</div>
-    </aside>
-    <div className="auth-form-area"><div className="mobile-brand"><Brand /></div><div className="auth-card">{children}</div><footer>Holy Spirit University of Kaslik · Career Office</footer></div>
-  </main>;
+  return <div className="auth-shell">
+    <header className="portal-header"><div className="portal-masthead"><Brand /></div></header>
+    <main className="auth-main">
+      <section className="auth-intro" aria-labelledby="portal-title">
+        <Icon name="map" size={32}/>
+        <h1 id="portal-title">Career Fair Partner Portal</h1>
+        <p>Explore the campus floor plan, request a booth and follow your booking decision.</p>
+      </section>
+      <section className="auth-card" aria-label="Portal access">{children}</section>
+    </main>
+    <footer className="auth-footer">Holy Spirit University of Kaslik · Career Office</footer>
+  </div>;
 }
 export function Login({ mode, onAuthenticated }: { mode: Session['mode']; onAuthenticated: () => Promise<void> | void }) {
   const [role, setRole] = useState<'partner' | 'admin'>(() => new URLSearchParams(location.search).has('auth_error') ? 'admin' : 'partner');
@@ -48,9 +40,7 @@ export function Login({ mode, onAuthenticated }: { mode: Session['mode']; onAuth
     } catch (e) { setError(errorText(e)); } finally { setBusy(false); }
   };
   return <AuthFrame>
-    <span className="eyebrow">AUTHORIZED ACCESS</span>
     <h2>Sign in to the portal</h2>
-    <p className="muted">Choose how you’re attending the fair.</p>
     <div className="segmented" aria-label="Sign-in type">
       <button type="button" aria-pressed={role === 'partner'} disabled={busy} onClick={() => change('partner')}>Company partner</button>
       <button type="button" aria-pressed={role === 'admin'} disabled={busy} onClick={() => change('admin')}>Career Office</button>

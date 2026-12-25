@@ -106,7 +106,7 @@ export function FloorMap({ fair, booths, selectedId, onSelect, previewGeometry, 
   const orderedBooths = angled ? [...booths].sort((a, b) => project(a.x + a.w, a.y + a.h)[1] - project(b.x + b.w, b.y + b.h)[1]) : booths;
   return <section className="map-frame" aria-label="Floor plan and booth legend">
     <div className="map-toolbar">
-      <div><span className="map-live" /> {reference ? 'Campus reference plan' : 'Illustrative campus plan'}</div>
+      <div>{reference ? 'Campus reference plan' : 'Illustrative campus plan'}</div>
       <div className="map-controls">
         {!onGeometry && <div className="map-view-controls" role="group" aria-label="Map view">
           <button type="button" aria-pressed={!angled} onClick={() => changeView(false)}>2D map</button>

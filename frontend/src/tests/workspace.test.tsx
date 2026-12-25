@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import type { Booth, Fair } from '../types';
@@ -22,6 +22,11 @@ describe('partner workspace', () => {
     vi.stubGlobal('fetch', mock);
     render(<App/>);
     expect(await screen.findByRole('heading', { name: 'Explore the floor plan' })).toBeTruthy();
+    const masthead = within(screen.getByRole('banner'));
+    expect(masthead.getByRole('img', { name: 'USEK' }).getAttribute('src')).toContain('usek-logo-blue.svg');
+    const nav = within(masthead.getByRole('navigation', { name: 'Partner navigation' }));
+    expect(nav.getByRole('link', { name: 'Floor plan' }).getAttribute('aria-current')).toBe('page');
+    expect(nav.getByRole('link', { name: 'My requests' }).getAttribute('href')).toBe('#requests');
     expect(screen.queryByRole('link', { name: 'Map editor' })).toBeNull();
     const picker = await screen.findByLabelText('Jump to a booth');
     fireEvent.change(picker, { target: { value: '5' } });

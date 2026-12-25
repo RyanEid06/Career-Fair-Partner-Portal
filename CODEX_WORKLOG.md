@@ -1,5 +1,14 @@
 # Codex worklog
 
+## USEK design branch
+
+- `usek-ui-deployment-plan` is a separate worktree. Its shared parent `1ec6c17` adds the deployment notes to both branches. Main retains the original application and its running preview at `http://127.0.0.1:5173`.
+- The alternate interface uses the [official USEK blue logo](https://www.usek.edu.lb/logos/usek-logo-blue.svg), bundled unchanged. The navy `#033f78` and blue `#004b96` come from the public [USEK e-learning page](https://elearning.usek.edu.lb/) and [university website](https://www.usek.edu.lb/en/home). Its independent masthead, role navigation, and sign-in layout use those institutional cues.
+- Alternate preview uses `http://localhost:5174`, a Django listener at `127.0.0.1:8001` and the separate `career_design` PostgreSQL database. Its `.env` contains its own demo administrator password. The different hostname separates browser cookies from the original preview.
+- Windows ESLint, TypeScript/Vite build and 13 Vitest tests passed. Chromium 159 decoded the official logo and rendered sign-in at desktop and phone widths. All 13 browser checkpoints passed against PostgreSQL 17.12 database `career_e2e_2ffc0a8962a2`. Screenshots and summary are in this worktree's `.local/`.
+- Graphify's worktree-local, code-only extraction found 603 nodes across 68 scanned source files. Framework configuration with no extracted symbols remains outside graph coverage.
+- Push the shared documentation on `main` and the alternate UI on `usek-ui-deployment-plan`. Keep both localhost listeners active for comparison. Live Azure, institutional Entra and campus measurements remain future acceptance steps.
+
 ## Azure proposal update
 
 - Both branches share the deployment decision and presentation guide at `docs/azure/AZURE_PLAN.md`. The guide and six runbooks cover service choices, regional approval, production adapters, cost, deployment, monitoring and recovery. An independent documentation agent drafted the update and Codex checked it against the source and official Microsoft guidance. Azure work was documentation only.
