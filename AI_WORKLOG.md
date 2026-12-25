@@ -6,6 +6,7 @@
 - A focused backend agent reviewed authentication, company isolation, invitations, photos and booking transactions. It added Fair-before-Booth locking for partner requests and an inactive-user verification guard. Codex reviewed the patches and added booking and editor coverage to the browser workflow.
 - Fresh Windows workspace checks passed with Node 24.22.3. ESLint, all 13 Vitest tests, TypeScript compilation, the Vite production build and the npm dependency advisory check succeeded. Python syntax and Ruff checks passed. All 22 Django tests passed against PostgreSQL 17.12. Playwright completed all 13 browser checkpoints and captured nine screenshots on desktop Chromium and Pixel 7 emulation.
 - The first GitHub browser run uncovered a race in the test's navigation assertion. Codex reproduced it, changed the test to wait for the actual dialog, and reran the full journey with a fresh database. The manual preview uses a separate clean pilot database. Browser evidence and generated credentials stay in the workspace.
+- Both GitHub Actions jobs passed for the corrected code, including the real PostgreSQL browser workflow. [Successful run for `3fa9d32`](https://github.com/RyanEid06/Career-Fair-Partner-Portal/actions/runs/51832183881)
 - The public GitHub repository starts at the reviewed source snapshot. The local bundle, requirements PDF, baseline evidence, temporary dependencies, mailbox and credentials stay in the workspace. Azure remains a documentation deliverable.
 
 ## Starter and campus revisions
